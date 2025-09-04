@@ -24,8 +24,8 @@ import os
 app = Flask(__name__)
 
 # 你的 Token 和 Secret
-configuration = Configuration(access_token=os.getenv('CHANNEL_ACCESS_TOKEN'))
-line_handler = WebhookHandler(os.getenv('CHANNEL_SECRET'))
+configuration = Configuration(access_token=('JVom1wFeOwJncNuSSdEyiCupS+KUwV2Dgxatoqz9U7oSWY2xOqN8DUVYWrX5UuudpisvcDH6ozLcxXDtH4fgLNXxeyoV+1jhd5rSm4j1mJINiBVCUOpDDfqDYo/jCLPhl++/AfoNBwr9VNqiOV6iHAdB04t89/1O/w1cDnyilFU='))
+line_handler = WebhookHandler(('f9062cb3994c4d062e422150f2961e53'))
 
 
 @app.route("/callback", methods=['POST'])
@@ -133,4 +133,5 @@ def handle_postback(event):
         
 
 if __name__ == "__main__":
+
     app.run()
