@@ -78,30 +78,7 @@ def handle_message(event):
                 messages=[TextMessage(text="您好，將由專人為您回覆")]              
             )
             )
-        if user_message == "新店里" or user_message == "文昌里" or user_message == "明德里":
-        # 建立快速回覆按鈕
-            quick_reply_items = [
-                QuickReplyItem(action=PostbackAction(label="孝三路(忠一路~忠四路區段)", data="action=D")),
-                QuickReplyItem(action=PostbackAction(label="忠二路(孝一路~孝四路區段)", data="action=E")),
-            ]
         
-            quick_reply_object = QuickReply(items=quick_reply_items)
-
-            # 回覆訊息並加入快速回覆物件
-            line_bot_api.reply_message_with_http_info(
-            ReplyMessageRequest(
-                reply_token=event.reply_token,
-                messages=[TextMessage(text="請問您所在里：", quick_reply=quick_reply_object)]
-            )
-            )
-        else:
-            # 如果不是，則傳送一個預設回覆，或是你可以選擇不回覆
-            line_bot_api.reply_message_with_http_info(
-            ReplyMessageRequest(
-                reply_token=event.reply_token,
-                messages=[TextMessage(text="您好，將由專人為您回覆")]              
-            )
-            )
 @line_handler.add(PostbackEvent)
 def handle_postback(event):
     with ApiClient(configuration) as api_client:
@@ -135,3 +112,4 @@ def handle_postback(event):
 if __name__ == "__main__":
 
     app.run()
+
